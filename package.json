@@ -1,0 +1,20 @@
+{
+  "name": "@amesio/pinia",
+  "private": false,
+  "version": "__VERSION__",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./v1": {
+      "types": "./lib/v1/index.d.ts",
+      "require": "./lib/v1/index.cjs.js",
+      "import": "./lib/v1/index.esm.js",
+      "default": "./lib/v1/index.esm.js"
+    }
+  },
+  "peerDependencies": {},
+  "dependencies": {
+    "@amesio/typescript": "__VERSION__"
+  }
+}
