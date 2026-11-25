@@ -7,6 +7,6 @@
  */
 
 /** Re-exports input/output types for each endpoint. */
-export * from './events-create-event';
-export * from './events-create-event-invite';
-export * from './users-whoami';
+export * from './client-v1-events-create-event';
+export * from './client-v1-events-create-event-invite';
+export * from './client-v1-users-whoami';

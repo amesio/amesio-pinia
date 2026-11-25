@@ -16,10 +16,8 @@ export {
   type ClientResult,
   type PrepareHeaders,
 } from './client';
-
 /** Re-exports all endpoint input/output types. */
 export * from './types';
-
 /** Re-exports Pinia stores. */
 export * from './stores/events';
 export * from './stores/users';

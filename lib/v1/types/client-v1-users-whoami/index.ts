@@ -7,9 +7,5 @@
  */
 
 /** Re-exports input and output types for this endpoint. */
-export {
-  type EventsCreateEventInput, 
-} from './input';
-export {
-  type EventsCreateEventOutput, 
-} from './output';
+export { type ClientV1UsersWhoamiInput } from './input';
+export { type ClientV1UsersWhoamiOutput } from './output';

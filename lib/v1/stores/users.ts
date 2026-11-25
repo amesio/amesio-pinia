@@ -8,14 +8,12 @@
 
 import { ref } from 'vue';
 import { defineStore } from 'pinia';
-import { UsersWhoamiCommand } from '@amesio/typescript/v1';
 import {
- 
-  executeCommand, 
-  type ClientError, 
-} from '../client';
-import { type UsersWhoamiInput } from '../types/users-whoami/input';
-import { type UsersWhoamiOutput } from '../types/users-whoami/output';
+  ClientV1UsersWhoamiCommand,
+} from '@amesio/typescript/v1';
+import { executeCommand, type ClientError } from '../client';
+import { type ClientV1UsersWhoamiInput } from '../types/client-v1-users-whoami/input';
+import { type ClientV1UsersWhoamiOutput } from '../types/client-v1-users-whoami/output';
 
 /*
  * Module
@@ -29,38 +27,38 @@ import { type UsersWhoamiOutput } from '../types/users-whoami/output';
  */
 export const useUsersStore = defineStore('amesio-users', () => {
 
-  const usersWhoamiData = ref<UsersWhoamiOutput['body'] | null>(null);
-  const usersWhoamiLoading = ref(false);
-  const usersWhoamiError = ref<ClientError | null>(null);
+  const clientV1UsersWhoamiData = ref<ClientV1UsersWhoamiOutput['body'] | null>(null);
+  const clientV1UsersWhoamiLoading = ref(false);
+  const clientV1UsersWhoamiError = ref<ClientError | null>(null);
 
   /**
-   * usersWhoami
+   * clientV1UsersWhoami
    *
    * Get the authenticated user identity
    *
    * @param input - Request input parameters
    * @returns The response data
    */
-  const usersWhoami = async (input: Omit<UsersWhoamiInput, 'headers'> & { headers?: UsersWhoamiInput['headers'] }): Promise<UsersWhoamiOutput['body'] | null> => {
-    usersWhoamiLoading.value = true;
-    usersWhoamiError.value = null;
+  const clientV1UsersWhoami = async (input: Omit<ClientV1UsersWhoamiInput, 'headers'> & { headers?: ClientV1UsersWhoamiInput['headers'] }): Promise<ClientV1UsersWhoamiOutput['body'] | null> => {
+    clientV1UsersWhoamiLoading.value = true;
+    clientV1UsersWhoamiError.value = null;
 
     try {
-      const result = await executeCommand<UsersWhoamiOutput['body']>(new UsersWhoamiCommand(input as UsersWhoamiInput));
-      usersWhoamiData.value = result.data;
+      const result = await executeCommand<ClientV1UsersWhoamiOutput['body']>(new ClientV1UsersWhoamiCommand(input as ClientV1UsersWhoamiInput));
+      clientV1UsersWhoamiData.value = result.data;
       return result.data;
     } catch (error) {
-      usersWhoamiError.value = error as ClientError;
+      clientV1UsersWhoamiError.value = error as ClientError;
       return null;
     } finally {
-      usersWhoamiLoading.value = false;
+      clientV1UsersWhoamiLoading.value = false;
     }
   };
 
   return {
-    usersWhoami,
-    usersWhoamiData,
-    usersWhoamiLoading,
-    usersWhoamiError,
+    clientV1UsersWhoami,
+    clientV1UsersWhoamiData,
+    clientV1UsersWhoamiLoading,
+    clientV1UsersWhoamiError,
   };
 });

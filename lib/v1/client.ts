@@ -92,9 +92,7 @@ let sharedPrepareHeaders: PrepareHeaders | undefined;
  * @param options - Configuration options including endpoint, headers, and optional prepareHeaders callback
  */
 export const configure = (options: ClientConfig): void => {
-  const {
-    prepareHeaders, ...clientOptions 
-  } = options;
+  const { prepareHeaders, ...clientOptions } = options;
 
   sharedClient = new Client(clientOptions);
   sharedPrepareHeaders = prepareHeaders;
